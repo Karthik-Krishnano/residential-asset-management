@@ -1,0 +1,89 @@
+{
+  "project_name": "SafeGate Resident Portal",
+  "theme": "LIGHT",
+  "archetype": "Archetype 1 (Organic & Earthy)",
+  "rationale": "For an apartment resident portal, the tone must evoke trust, safety, and community living. A dark 'cyberpunk' theme feels cold and clinical. Using earthy greens and clean white surfaces establishes a calm, reliable daily-use utility.",
+  "colors": {
+    "primary": "#16A34A",
+    "primary_hover": "#15803D",
+    "background": "#F8FAF8",
+    "surface": "#FFFFFF",
+    "text_primary": "#0F172A",
+    "text_secondary": "#475569",
+    "border": "#E2E8F0",
+    "accents": {
+      "blue_bg": "#EFF6FF",
+      "blue_text": "#1D4ED8",
+      "orange_bg": "#FFF7ED",
+      "orange_text": "#C2410C",
+      "purple_bg": "#F5F3FF",
+      "purple_text": "#6D28D9",
+      "green_bg": "#F0FDF4",
+      "green_text": "#15803D"
+    }
+  },
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "weights": [600, 700],
+      "classes": "font-sans tracking-tight text-slate-900"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "weights": [400, 500],
+      "classes": "font-sans text-slate-600 leading-relaxed"
+    }
+  },
+  "spacing_and_layout": {
+    "global": "Generous spacing. Use p-6 or p-8 inside main container cards to prevent text collision.",
+    "dashboard_grid": "Bento Grid protocol Mode B (Control Room). Strict grid hierarchy, tight gaps (gap-4 or gap-6). Use h-full on children.",
+    "card_style": "Flat solid background, subtle 1px border (border-slate-200), rounded-xl (max 12px radius), no heavy shadows. Use shadow-sm.",
+    "desktop_layout": "Flex container with Left Sidebar (w-64, fixed h-screen) and Main Content area (flex-1, ml-64).",
+    "mobile_layout": "Main content with pb-24 to account for fixed Bottom Navigation Bar. Top header is fixed."
+  },
+  "component_rules": {
+    "sidebar": "Desktop only. Includes brand logo (Green), primary nav items with Lucide icons, and bottom secondary items (Support, Settings). Active state: bg-green-50 text-green-700 font-medium. Inactive: text-slate-600 hover:bg-slate-50.",
+    "bottom_nav": "Mobile only. Fixed bottom. Uses glassmorphism (bg-white/80 backdrop-blur-xl border-t border-slate-200). 5 items max: Dashboard, Vehicles, Visitors, Deliveries, More (Hamburger trigger).",
+    "header": "Contains Property Name ('Green Meadows Apartment'), Weather Widget, Time/Date, Notification Bell with red dot/badge, and User Profile. On mobile, property name is part of welcome banner.",
+    "welcome_banner": "Mobile/Desktop. 'Welcome back, Rahul Sharma 👋' with apartment building image on the right side. bg-green-900 text-white rounded-2xl overflow-hidden relative.",
+    "stat_cards": "4 column grid on desktop, 2x2 on mobile. Each card has a specific accent color, icon/image, metric number, and percentage change (green ↑ or red ↓).",
+    "quick_action_cards": "6 cards in 3-col desktop / 2-col mobile grid. Each has a distinct background tint (green, blue, orange, purple). Big icon/image on right, title/action on left. Hover: -translate-y-1 shadow-md transition-all."
+  },
+  "media": {
+    "instructions_to_main_agent": "Use these specific URLs inside <img /> tags. Apply object-cover and responsive sizing. Do not use placeholders. For 3D vibe stats/actions, render the image in a small rounded square or circle to act as an illustration.",
+    "apartment_building_banner": "https://images.unsplash.com/photo-1551361415-69c87624334f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwzfHxhcGFydG1lbnQlMjBidWlsZGluZyUyMG1vZGVybnxlbnwwfHx8fDE3ODE3ODk3NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "city_skyline_footer": "https://images.pexels.com/photos/8569166/pexels-photo-8569166.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "avatar_rahul_sharma": "https://images.unsplash.com/photo-1757744705465-ea08b0ddc38a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBtYW4lMjBwb3J0cmFpdCUyMHNtaWxpbmd8ZW58MHx8fHwxNzgxNzg5NzUxfDA&ixlib=rb-4.1.0&q=85",
+    "stats": {
+      "total_entries": "https://images.pexels.com/photos/15864705/pexels-photo-15864705.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "visitors": "https://images.unsplash.com/photo-1647501597030-c3698f4489a8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwxfHwzZCUyMHBlb3BsZSUyMGZyaWVuZHN8ZW58MHx8fHwxNzgxNzg5Nzc0fDA&ixlib=rb-4.1.0&q=85",
+      "vendors": "https://images.unsplash.com/photo-1642618513847-c509ebb21f68?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwzfHwzZCUyMGNhbGVuZGFyJTIwZXZlbnR8ZW58MHx8fHwxNzgxNzg5Nzc0fDA&ixlib=rb-4.1.0&q=85",
+      "deliveries": "https://images.unsplash.com/photo-1638017566252-555a9a9e8869?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwxfHxkZWxpdmVyeSUyMHNjb290ZXIlMjAzZHxlbnwwfHx8fDE3ODE3ODk3NTF8MA&ixlib=rb-4.1.0&q=85"
+    },
+    "quick_actions": {
+      "pre_approve_visitor": "https://images.unsplash.com/photo-1722834228772-01d16b9bf83b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwzfHwzZCUyMHBob25lJTIwbm90aWZpY2F0aW9ufGVufDB8fHx8MTc4MTc4OTc3NHww&ixlib=rb-4.1.0&q=85",
+      "add_vehicle": "https://images.pexels.com/photos/37911226/pexels-photo-37911226.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "schedule_vendor": "https://images.unsplash.com/photo-1642618717985-a681a41d04bc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwyfHwzZCUyMGNhbGVuZGFyJTIwZXZlbnR8ZW58MHx8fHwxNzgxNzg5Nzc0fDA&ixlib=rb-4.1.0&q=85",
+      "expecting_delivery": "https://images.unsplash.com/photo-1731593937200-3fce470c6df4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHw0fHxkZWxpdmVyeSUyMHNjb290ZXIlMjAzZHxlbnwwfHx8fDE3ODE3ODk3NTF8MA&ixlib=rb-4.1.0&q=85",
+      "generate_qr_pass": "https://images.pexels.com/photos/278430/pexels-photo-278430.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "my_deliveries": "https://images.unsplash.com/photo-1614018453562-77f6180ce036?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHwzZCUyMGRlbGl2ZXJ5JTIwcGFja2FnZXxlbnwwfHx8fDE3ODE3ODk3NzR8MA&ixlib=rb-4.1.0&q=85"
+    }
+  },
+  "pages": {
+    "login": "Centered card layout. SafeGate logo at top. Fields for Username and Password. 'Sign In' button (Green). Background is split: 50% white, 50% light green with an abstract shape or the apartment building image covering the right side (desktop) or top (mobile).",
+    "dashboard": "Main view. Welcome Banner spanning full width. 4 Stat Cards row. Quick Actions 3x2 grid. Footer with City Skyline illustration. Sidebar on left (desktop) / Bottom nav (mobile).",
+    "my_vehicles": "List/Grid of registered vehicles (Car/Bike). Each card shows License Plate, Color, Type. Floating Action Button or Top Right Button to 'Add Vehicle'.",
+    "my_visitors": "Tabs: Upcoming, Past. List of visitor cards (Name, Purpose, Time, Status badge: Approved/Pending/Denied).",
+    "my_deliveries": "Tracking list showing courier name (Amazon, FedEx), Expected Time, and 'Collected/At Gate' status.",
+    "profile": "User Avatar, Flat Number, Contact Details, Household Members list."
+  },
+  "motion_and_animation": {
+    "hover_states": "All interactive cards must use hover:-translate-y-1 hover:shadow-lg transition-all duration-300.",
+    "page_transitions": "Use simple opacity/fade-in for page load. framer-motion initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}.",
+    "sidebar_toggle": "Smooth width transition for sidebar if collapsible, but standard is fixed."
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure text over colored background in Quick Actions has sufficient contrast (use dark text on light color tints).",
+    "data_testid": "MANDATORY: Every button, link, form input, and main component container MUST have a role-based kebab-case data-testid (e.g., data-testid='sidebar-nav-dashboard', data-testid='quick-action-add-vehicle')."
+  }
+}
