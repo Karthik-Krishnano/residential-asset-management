@@ -16,7 +16,7 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-app = FastAPI(title="SafeGate API")
+app = FastAPI(title="Parimitra API")
 api_router = APIRouter(prefix="/api")
 
 
@@ -35,26 +35,100 @@ MOCK_RESIDENT = {
     "tower": "Tower A",
     "property": "Green Meadows Apartment",
     "member_since": "2022-03-15",
+    "verified": True,
+    "dob": "15 March 1990",
+    "move_in_date": "10 January 2024",
+    "resident_id": "GMAP-A504-2024",
+    "blood_group": "O+",
+    "occupation": "Software Engineer",
+    "phone_verified": True,
+    "email_verified": True,
+    "emergency_contact": {"name": "Priya Sharma", "phone": "+91 98765 43211"},
     "household": [
         {"name": "Priya Sharma", "relation": "Spouse", "phone": "+91 98765 11122"},
         {"name": "Aarav Sharma", "relation": "Son", "phone": "—"},
         {"name": "Maya Sharma", "relation": "Daughter", "phone": "—"},
     ],
+    "profile_vehicles": [
+        {"id": "pv-1", "plate": "KA 01 AB 1234", "model": "Maruti Suzuki Baleno", "color": "Blue", "type": "Car", "primary": True},
+        {"id": "pv-2", "plate": "KA 01 CD 5678", "model": "Royal Enfield Classic 350", "color": "Black", "type": "Bike", "primary": False},
+    ],
+    "profile_addresses": [
+        {"id": "ad-1", "label": "Flat A-504, Tower A", "lines": ["Green Meadows Apartment", "Electronic City Phase 1", "Bangalore - 560100, Karnataka"], "primary": True},
+    ],
+    "family_details": [
+        {"id": "fd-1", "name": "Priya Sharma", "relation": "Spouse", "tint": "purple", "dob": "12 April 1992", "phone": "+91 98765 43211", "verified": True, "initials": "PS"},
+        {"id": "fd-2", "name": "Aarav Sharma", "relation": "Son", "tint": "blue", "dob": "18 August 2018", "phone": "+91 98765 43212", "verified": True, "initials": "AS"},
+        {"id": "fd-3", "name": "Anaya Sharma", "relation": "Daughter", "tint": "pink", "dob": "22 November 2021", "phone": "+91 98765 43213", "verified": True, "initials": "AS"},
+    ],
 }
 
 MOCK_SECURITY = {
-    "id": "user-root-001",
+    "id": "user-ramesh-001",
     "username": "root",
     "password": "secure123",
     "role": "security",
-    "name": "Root",
-    "email": "root@safegate.app",
-    "phone": "+91 90000 00111",
-    "avatar": "https://images.unsplash.com/photo-1757744705465-ea08b0ddc38a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBtYW4lMjBwb3J0cmFpdCUyMHNtaWxpbmd8ZW58MHx8fHwxNzgxNzg5NzUxfDA&ixlib=rb-4.1.0&q=85",
+    "name": "Ramesh Kumar",
+    "email": "ramesh.kumar@example.com",
+    "phone": "+91 98765 43210",
+    "avatar": "https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=400&q=80",
     "gate": "Main Gate",
     "property": "Green Meadows Apartment",
-    "shift": "Morning · 8 AM – 4 PM",
-    "badge_no": "SG-SEC-014",
+    "shift": "Morning · 6 AM – 2 PM",
+    "badge_no": "SG-SEC-1024",
+    "verified": True,
+    "phone_verified": True,
+    "email_verified": True,
+    "employee_id": "SG-SEC-1024",
+    "date_of_joining": "12 March 2023",
+    "designation": "Security Guard",
+    "shift_label": "Morning (6 AM - 2 PM)",
+    "blood_group": "B+",
+    "emergency_contact": {"name": "Suresh Kumar", "phone": "+91 98765 43211"},
+    "personal": {
+        "dob": "10 June 1988",
+        "gender": "Male",
+        "father_name": "Mahesh Kumar",
+        "marital_status": "Married",
+        "nationality": "Indian",
+        "languages": "Hindi, English",
+    },
+    "address": {
+        "lines": [
+            "House No. 45, 2nd Cross,",
+            "Shivajinagar, Bangalore North,",
+            "Bangalore - 560001,",
+            "Karnataka, India",
+        ],
+        "primary": True,
+    },
+    "aadhar": {
+        "number": "XXXX XXXX 1234",
+        "issue_date": "12/03/2015",
+        "issuing_authority": "UIDAI",
+        "verified": True,
+    },
+    "contact": {
+        "mobile": "+91 98765 43210",
+        "mobile_verified": True,
+        "alternate": "+91 91234 56789",
+        "email": "ramesh.kumar@example.com",
+        "email_verified": True,
+    },
+    "vehicle": {
+        "number": "KA 01 AB 5678",
+        "type": "Honda Activa 6G",
+        "color": "White",
+        "rc_number": "KA01 2022 1234567",
+        "verified": True,
+    },
+    "additional": {
+        "id_proof": "PAN Card",
+        "pan_number": "ABCDE1234F",
+        "pan_verified": True,
+        "uniform_size": "L",
+        "remarks": "-",
+    },
 }
 
 USERS_BY_USERNAME = {
@@ -244,7 +318,7 @@ class LoginRequest(BaseModel):
 
 @api_router.get("/")
 async def root():
-    return {"message": "SafeGate API is running", "version": "2.0.0"}
+    return {"message": "Parimitra API is running", "version": "2.0.0"}
 
 
 @api_router.post("/auth/login")

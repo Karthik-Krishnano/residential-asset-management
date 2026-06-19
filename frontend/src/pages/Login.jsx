@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useNavigate, Navigate } from "react-router-dom";
-import { Eye, EyeOff, ArrowRight, Loader2, ShieldCheck, KeyRound, User } from "lucide-react";
+import { Eye, EyeOff, ArrowRight, Loader2, KeyRound, User } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
+import { BrandMark } from "@/components/Brand";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Login() {
   const { user, login, loading } = useAuth();
@@ -19,7 +21,7 @@ export default function Login() {
     setError("");
     try {
       const u = await login(username, password);
-      toast.success(`Welcome back to SafeGate, ${u.name}!`);
+      toast.success(`Welcome back to Parimitra, ${u.name}!`);
       navigate(u.role === "security" ? "/security" : "/");
     } catch (err) {
       const msg = err?.response?.data?.detail || "Login failed. Try again.";
@@ -29,7 +31,12 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F8FAF8]">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F8FAF8] dark:bg-slate-950">
+      {/* Floating theme toggle */}
+      <div className="fixed top-4 right-4 z-50">
+        <ThemeToggle className="bg-white/80 dark:bg-slate-900/80 backdrop-blur shadow-sm ring-1 ring-slate-200 dark:ring-slate-700" />
+      </div>
+
       {/* Left side / Top on mobile - decorative */}
       <div className="relative lg:flex-1 lg:min-h-screen bg-gradient-to-br from-green-700 via-emerald-700 to-green-900 overflow-hidden">
         <div className="absolute inset-0 grain opacity-30" />
@@ -40,11 +47,9 @@ export default function Login() {
         />
         <div className="relative h-full px-8 lg:px-16 py-12 lg:py-20 text-white flex flex-col">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center ring-1 ring-white/20">
-              <ShieldCheck className="w-6 h-6 text-white" />
-            </div>
+            <BrandMark size={56} className="brightness-0 invert" />
             <div>
-              <div className="font-display font-bold text-xl leading-none">SafeGate</div>
+              <div className="font-display font-bold text-2xl leading-none">Parimitra</div>
               <div className="text-[11px] text-green-100/80 mt-1">Vehicle Access Intelligence</div>
             </div>
           </div>
@@ -174,7 +179,7 @@ export default function Login() {
           </div>
 
           <div className="mt-10 text-center text-xs text-slate-400">
-            © 2026 SafeGate Technologies · All rights reserved.
+            © 2026 Parimitra Technologies · All rights reserved.
           </div>
         </div>
       </div>

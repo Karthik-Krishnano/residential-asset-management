@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/popover";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import { BrandMark } from "@/components/Brand";
+import ThemeToggle from "@/components/ThemeToggle";
 
 function useClock() {
   const [now, setNow] = useState(new Date());
@@ -50,22 +52,17 @@ export default function TopHeader({ subtitle = "Resident Portal", showProperty =
   return (
     <header
       data-testid="top-header"
-      className="sticky top-0 z-20 bg-white/80 backdrop-blur-xl border-b border-slate-200"
+      className="sticky top-0 z-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800"
     >
       <div className="flex items-center justify-between gap-3 px-4 lg:px-8 h-16 lg:h-20">
         {/* Left: Mobile logo / Desktop property */}
         <div className="flex items-center gap-3 min-w-0">
           {/* Mobile logo */}
           <div className="flex items-center gap-2 lg:hidden">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 text-white">
-                <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-                <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
+            <BrandMark size={36} />
             <div className="min-w-0">
-              <div className="font-display font-bold text-base text-slate-900 leading-tight">SafeGate</div>
-              <div className="text-[10px] text-slate-500 leading-tight">{subtitle}</div>
+              <div className="font-display font-bold text-base text-slate-900 dark:text-slate-100 leading-tight">Parimitra</div>
+              <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">{subtitle}</div>
             </div>
           </div>
 
@@ -99,9 +96,12 @@ export default function TopHeader({ subtitle = "Resident Portal", showProperty =
         </div>
 
         {/* Right cluster */}
-        <div className="flex items-center gap-2 lg:gap-5">
+        <div className="flex items-center gap-2 lg:gap-4">
+          {/* Theme toggle */}
+          <ThemeToggle />
+
           {/* Weather (desktop) */}
-          <div className="hidden lg:flex items-center gap-2 px-3 py-1.5">
+          <div className="hidden lg:flex items-center gap-2 px-2 py-1.5">
             <CloudSun className="w-7 h-7 text-amber-500" />
             <div>
               <div className="text-sm font-semibold text-slate-900 leading-tight">{weather.temp_c}°C</div>
@@ -175,8 +175,12 @@ export default function TopHeader({ subtitle = "Resident Portal", showProperty =
                   className="w-9 h-9 rounded-full object-cover ring-2 ring-white shadow-sm"
                 />
                 <div className="hidden lg:block text-left pr-1">
-                  <div className="text-sm font-semibold text-slate-900 leading-tight">{user?.name}</div>
-                  <div className="text-[11px] text-slate-500 leading-tight">Flat {user?.flat}, {user?.tower}</div>
+                  <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-tight">{user?.name}</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
+                    {user?.role === "security"
+                      ? `${user?.designation || "Security"} · ${user?.gate || ""}`
+                      : `Flat ${user?.flat}, ${user?.tower}`}
+                  </div>
                 </div>
                 <ChevronDown className="hidden lg:block w-4 h-4 text-slate-400" />
               </button>
@@ -185,7 +189,7 @@ export default function TopHeader({ subtitle = "Resident Portal", showProperty =
               <DropdownMenuLabel className="text-xs text-slate-500">Signed in as</DropdownMenuLabel>
               <DropdownMenuLabel className="-mt-2 font-semibold">{user?.name}</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => navigate("/profile")} data-testid="menu-profile">
+              <DropdownMenuItem onClick={() => navigate(user?.role === "security" ? "/security/profile" : "/profile")} data-testid="menu-profile">
                 My Profile
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => navigate("/support")} data-testid="menu-support">

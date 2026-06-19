@@ -16,6 +16,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import Brand from "@/components/Brand";
 
 const NAV = [
   { to: "/security", label: "Dashboard", icon: LayoutDashboard, id: "dashboard", end: true },
@@ -38,20 +39,11 @@ export default function SecuritySidebar({ systemStatus }) {
   return (
     <aside
       data-testid="security-sidebar"
-      className="hidden lg:flex flex-col fixed top-0 left-0 h-screen w-64 bg-white border-r border-slate-200 z-30"
+      className="hidden lg:flex flex-col fixed top-0 left-0 h-screen w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 z-30"
     >
       {/* Logo */}
-      <div className="flex items-center gap-3 px-6 py-5 border-b border-slate-100">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-sm">
-          <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6 text-white">
-            <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-            <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-        <div>
-          <div className="font-display font-bold text-lg text-slate-900 leading-none">SafeGate</div>
-          <div className="text-[11px] text-slate-500 mt-1">Vehicle Access Intelligence</div>
-        </div>
+      <div className="flex items-center px-6 py-5 border-b border-slate-100 dark:border-slate-800">
+        <Brand size={36} />
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-0.5">
@@ -109,7 +101,7 @@ export default function SecuritySidebar({ systemStatus }) {
           <span>Sign out · {user?.name}</span>
         </button>
         <div className="mt-2 text-[10px] text-slate-400 leading-tight">
-          © 2026 SafeGate Technologies<br />All rights reserved.
+          © 2026 Parimitra Technologies<br />All rights reserved.
         </div>
       </div>
     </aside>

@@ -89,7 +89,7 @@ export default function Dashboard() {
       <div className="hidden lg:flex flex-col shrink-0">
         <CitySkyline className="h-[70px] xl:h-[90px]" />
         <div className="flex items-center justify-between px-8 py-2 bg-white border-t border-slate-100 text-[11px] text-slate-500">
-          <span>© 2026 SafeGate Technologies · All rights reserved.</span>
+          <span>© 2026 Parimitra Technologies · All rights reserved.</span>
           <span className="flex items-center gap-4">
             <a className="hover:text-slate-800" href="#">Privacy Policy</a>
             <a className="hover:text-slate-800" href="#">Terms of Service</a>
@@ -103,7 +103,7 @@ export default function Dashboard() {
       <div className="lg:hidden px-4 pb-2 mt-2">
         <CitySkyline className="h-[140px] rounded-2xl" />
         <div className="mt-3 text-center text-[11px] text-slate-400">
-          © 2026 SafeGate Technologies · All rights reserved.
+          © 2026 Parimitra Technologies · All rights reserved.
         </div>
       </div>
     </div>

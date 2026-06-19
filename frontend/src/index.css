@@ -11,6 +11,12 @@ body {
     -moz-osx-font-smoothing: grayscale;
     background-color: #F8FAF8;
     color: #0F172A;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark body {
+    background-color: #0B1220;
+    color: #E2E8F0;
 }
 
 code {
@@ -50,6 +56,28 @@ code {
         --chart-5: 340 75% 55%;
         --radius: 0.75rem;
     }
+
+    .dark {
+        --background: 220 40% 8%;
+        --foreground: 210 20% 92%;
+        --card: 220 32% 12%;
+        --card-foreground: 210 20% 92%;
+        --popover: 220 32% 12%;
+        --popover-foreground: 210 20% 92%;
+        --primary: 142 71% 45%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 220 25% 18%;
+        --secondary-foreground: 210 20% 92%;
+        --muted: 220 25% 18%;
+        --muted-foreground: 215 15% 65%;
+        --accent: 142 50% 18%;
+        --accent-foreground: 142 71% 75%;
+        --destructive: 0 70% 50%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 220 25% 20%;
+        --input: 220 25% 20%;
+        --ring: 142 71% 45%;
+    }
 }
 
 @layer base {
@@ -77,33 +105,18 @@ code {
     background: #cbd5e1;
     border-radius: 6px;
 }
+html.dark ::-webkit-scrollbar-thumb {
+    background: #334155;
+}
 ::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
 }
 
-/* City skyline footer */
-.city-skyline {
-    height: 140px;
-    background-image:
-        radial-gradient(ellipse at 20% 100%, rgba(34, 197, 94, 0.1), transparent 60%),
-        radial-gradient(ellipse at 80% 100%, rgba(59, 130, 246, 0.08), transparent 50%);
-    position: relative;
-    overflow: hidden;
-}
-
-/* Gradient card backgrounds */
-.tint-green {
-    background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
-}
-.tint-blue {
-    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
-}
-.tint-orange {
-    background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
-}
-.tint-purple {
-    background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
-}
+/* Tint backgrounds */
+.tint-green { background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%); }
+.tint-blue { background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%); }
+.tint-orange { background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%); }
+.tint-purple { background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%); }
 
 /* Glass panels */
 .glass {
@@ -111,8 +124,11 @@ code {
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
 }
+html.dark .glass {
+    background: rgba(15, 23, 42, 0.78);
+}
 
-/* Subtle grain texture */
+/* Grain texture */
 .grain {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -125,6 +141,9 @@ code {
     transform: translateY(-3px);
     box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.18);
 }
+html.dark .lift:hover {
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.6);
+}
 
 /* Sidebar nav item */
 .nav-item {
@@ -134,9 +153,16 @@ code {
     background-color: #F1F5F9;
     transform: translateX(2px);
 }
+html.dark .nav-item:hover {
+    background-color: rgba(148, 163, 184, 0.08);
+}
 .nav-item.active {
     background-color: #F0FDF4;
     color: #15803D;
+}
+html.dark .nav-item.active {
+    background-color: rgba(34, 197, 94, 0.12);
+    color: #4ADE80;
 }
 
 /* Animations */
@@ -166,10 +192,107 @@ code {
     animation: shimmer 2.4s infinite;
 }
 
-/* Selection */
 ::selection {
     background: #BBF7D0;
     color: #14532D;
+}
+html.dark ::selection {
+    background: #14532D;
+    color: #BBF7D0;
+}
+
+/* ---------- Dark mode global remap for utility classes ---------- */
+/* Surface colors */
+html.dark .bg-white { background-color: #0F172A !important; }
+html.dark .bg-\[\#F8FAF8\] { background-color: #0B1220 !important; }
+html.dark .bg-slate-50 { background-color: rgba(148,163,184,0.06) !important; }
+html.dark .bg-slate-50\/40 { background-color: rgba(148,163,184,0.04) !important; }
+html.dark .bg-slate-50\/60 { background-color: rgba(148,163,184,0.06) !important; }
+html.dark .bg-slate-100 { background-color: rgba(148,163,184,0.10) !important; }
+
+/* Borders */
+html.dark .border-slate-100 { border-color: rgba(148,163,184,0.10) !important; }
+html.dark .border-slate-200 { border-color: rgba(148,163,184,0.16) !important; }
+html.dark .border-slate-300 { border-color: rgba(148,163,184,0.22) !important; }
+
+/* Divides */
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(148,163,184,0.10) !important; }
+
+/* Text */
+html.dark .text-slate-900 { color: #E2E8F0 !important; }
+html.dark .text-slate-800 { color: #CBD5E1 !important; }
+html.dark .text-slate-700 { color: #CBD5E1 !important; }
+html.dark .text-slate-600 { color: #94A3B8 !important; }
+html.dark .text-slate-500 { color: #94A3B8 !important; }
+html.dark .text-slate-400 { color: #64748B !important; }
+html.dark .text-slate-300 { color: #475569 !important; }
+
+/* Pastel tints — make slightly darker so text remains readable */
+html.dark .bg-green-50 { background-color: rgba(34,197,94,0.10) !important; }
+html.dark .bg-green-50\/40 { background-color: rgba(34,197,94,0.05) !important; }
+html.dark .bg-green-50\/60 { background-color: rgba(34,197,94,0.08) !important; }
+html.dark .bg-green-100 { background-color: rgba(34,197,94,0.15) !important; }
+html.dark .bg-blue-50 { background-color: rgba(59,130,246,0.10) !important; }
+html.dark .bg-blue-100 { background-color: rgba(59,130,246,0.18) !important; }
+html.dark .bg-orange-50 { background-color: rgba(249,115,22,0.10) !important; }
+html.dark .bg-orange-100 { background-color: rgba(249,115,22,0.18) !important; }
+html.dark .bg-violet-50 { background-color: rgba(139,92,246,0.10) !important; }
+html.dark .bg-violet-100 { background-color: rgba(139,92,246,0.18) !important; }
+html.dark .bg-purple-50 { background-color: rgba(168,85,247,0.10) !important; }
+html.dark .bg-red-50 { background-color: rgba(239,68,68,0.10) !important; }
+html.dark .bg-red-100 { background-color: rgba(239,68,68,0.18) !important; }
+html.dark .bg-amber-50 { background-color: rgba(245,158,11,0.10) !important; }
+html.dark .bg-amber-100 { background-color: rgba(245,158,11,0.18) !important; }
+html.dark .bg-pink-100 { background-color: rgba(236,72,153,0.18) !important; }
+
+/* Tint helpers used by quick action card gradients */
+html.dark .tint-green { background: linear-gradient(135deg, rgba(34,197,94,0.10), rgba(16,185,129,0.06)) !important; }
+html.dark .tint-blue { background: linear-gradient(135deg, rgba(59,130,246,0.10), rgba(14,165,233,0.06)) !important; }
+html.dark .tint-orange { background: linear-gradient(135deg, rgba(249,115,22,0.10), rgba(245,158,11,0.06)) !important; }
+html.dark .tint-purple { background: linear-gradient(135deg, rgba(139,92,246,0.10), rgba(168,85,247,0.06)) !important; }
+
+/* Quick action gradient card backgrounds (from-* to-*) — soften via filter */
+html.dark .from-green-50, html.dark .from-blue-50, html.dark .from-orange-50,
+html.dark .from-violet-50, html.dark .from-emerald-50, html.dark .from-sky-50,
+html.dark .from-amber-50, html.dark .from-purple-50 {
+    --tw-gradient-from: rgba(15,23,42,0.6) var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: rgba(15,23,42,0) var(--tw-gradient-to-position) !important;
+}
+html.dark .to-emerald-50\/60, html.dark .to-sky-50\/60, html.dark .to-amber-50\/60,
+html.dark .to-purple-50\/60 {
+    --tw-gradient-to: rgba(15,23,42,0.4) !important;
+}
+
+/* Borders for cards */
+html.dark .border-green-100, html.dark .border-blue-100, html.dark .border-orange-100,
+html.dark .border-violet-100, html.dark .border-emerald-100, html.dark .border-sky-100,
+html.dark .border-amber-100, html.dark .border-purple-100 {
+    border-color: rgba(148,163,184,0.16) !important;
+}
+html.dark .border-green-200 { border-color: rgba(34,197,94,0.30) !important; }
+html.dark .border-blue-200 { border-color: rgba(59,130,246,0.30) !important; }
+html.dark .border-orange-200 { border-color: rgba(249,115,22,0.30) !important; }
+html.dark .border-violet-200 { border-color: rgba(139,92,246,0.30) !important; }
+html.dark .border-red-200 { border-color: rgba(239,68,68,0.30) !important; }
+html.dark .border-amber-200 { border-color: rgba(245,158,11,0.30) !important; }
+
+/* Hover states */
+html.dark .hover\:bg-slate-50:hover { background-color: rgba(148,163,184,0.08) !important; }
+html.dark .hover\:bg-slate-100:hover { background-color: rgba(148,163,184,0.12) !important; }
+html.dark .hover\:bg-green-50:hover { background-color: rgba(34,197,94,0.12) !important; }
+html.dark .hover\:bg-red-50:hover { background-color: rgba(239,68,68,0.12) !important; }
+html.dark .hover\:border-slate-300:hover { border-color: rgba(148,163,184,0.30) !important; }
+
+/* Ring for avatars */
+html.dark .ring-white { --tw-ring-color: rgba(15,23,42,0.9) !important; }
+
+/* Input fields */
+html.dark input, html.dark textarea, html.dark select {
+    background-color: rgba(148,163,184,0.06);
+    color: #E2E8F0;
+}
+html.dark input::placeholder, html.dark textarea::placeholder {
+    color: #64748B;
 }
 
 @layer base {

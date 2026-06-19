@@ -18,6 +18,7 @@ import Profile from "@/pages/Profile";
 import SecurityLayout from "@/components/security/SecurityLayout";
 import SecurityDashboard from "@/pages/security/SecurityDashboard";
 import SecurityComingSoon from "@/pages/security/SecurityComingSoon";
+import SecurityProfile from "@/pages/security/SecurityProfile";
 
 function RoleRoute({ role, children }) {
   const { user } = useAuth();
@@ -72,6 +73,7 @@ function App() {
             }
           >
             <Route index element={<SecurityDashboard />} />
+            <Route path="profile" element={<SecurityProfile />} />
             <Route path="vehicles" element={<SecurityComingSoon title="Vehicles" subtitle="All registered & non-registered vehicles" />} />
             <Route path="residents" element={<SecurityComingSoon title="Residents" subtitle="Property residents directory" />} />
             <Route path="visitors" element={<SecurityComingSoon title="Visitors" subtitle="Live visitor management" />} />
