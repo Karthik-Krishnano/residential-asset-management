@@ -5,10 +5,8 @@ from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field
-from typing import List, Optional
-import uuid
-from datetime import datetime, timezone
+from pydantic import BaseModel
+from typing import Optional
 
 
 ROOT_DIR = Path(__file__).parent
@@ -18,16 +16,17 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-app = FastAPI(title="SafeGate Resident Portal API")
+app = FastAPI(title="SafeGate API")
 api_router = APIRouter(prefix="/api")
 
 
-# ============== MOCK DATA ==============
+# ============== MOCK USERS ==============
 
-MOCK_USER = {
+MOCK_RESIDENT = {
     "id": "user-rahul-001",
     "username": "rahul",
-    "password": "safegate123",  # mock auth only
+    "password": "safegate123",
+    "role": "resident",
     "name": "Rahul Sharma",
     "email": "rahul.sharma@safegate.app",
     "phone": "+91 98765 43210",
@@ -43,7 +42,56 @@ MOCK_USER = {
     ],
 }
 
-MOCK_TOKEN = "sg_mock_token_rahul_2026"
+MOCK_SECURITY = {
+    "id": "user-root-001",
+    "username": "root",
+    "password": "secure123",
+    "role": "security",
+    "name": "Root",
+    "email": "root@safegate.app",
+    "phone": "+91 90000 00111",
+    "avatar": "https://images.unsplash.com/photo-1757744705465-ea08b0ddc38a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBtYW4lMjBwb3J0cmFpdCUyMHNtaWxpbmd8ZW58MHx8fHwxNzgxNzg5NzUxfDA&ixlib=rb-4.1.0&q=85",
+    "gate": "Main Gate",
+    "property": "Green Meadows Apartment",
+    "shift": "Morning · 8 AM – 4 PM",
+    "badge_no": "SG-SEC-014",
+}
+
+USERS_BY_USERNAME = {
+    MOCK_RESIDENT["username"]: MOCK_RESIDENT,
+    MOCK_SECURITY["username"]: MOCK_SECURITY,
+}
+
+TOKEN_BY_USER = {
+    MOCK_RESIDENT["username"]: "sg_mock_token_resident_2026",
+    MOCK_SECURITY["username"]: "sg_mock_token_security_2026",
+}
+
+USER_BY_TOKEN = {v: k for k, v in TOKEN_BY_USER.items()}
+
+
+def safe_user(u: dict) -> dict:
+    return {k: v for k, v in u.items() if k != "password"}
+
+
+def require_auth(authorization: Optional[str]) -> dict:
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing or invalid token")
+    token = authorization.split(" ", 1)[1]
+    uname = USER_BY_TOKEN.get(token)
+    if not uname:
+        raise HTTPException(status_code=401, detail="Invalid token")
+    return USERS_BY_USERNAME[uname]
+
+
+def require_role(authorization: Optional[str], role: str) -> dict:
+    u = require_auth(authorization)
+    if u["role"] != role:
+        raise HTTPException(status_code=403, detail=f"Requires role: {role}")
+    return u
+
+
+# ============== RESIDENT MOCK DATA ==============
 
 STATS = [
     {"id": "total_entries", "label": "Total Entries", "value": 312, "change": 12.5, "trend": "up", "tint": "blue"},
@@ -115,7 +163,7 @@ AMENITIES = [
     {"id": "am-6", "name": "Yoga Deck", "icon": "flower", "status": "open", "hours": "5:30 AM – 8:00 AM", "fee": "Free for residents", "image": "https://images.unsplash.com/photo-1593810450967-f9c42742e326?w=800"},
 ]
 
-NOTIFICATIONS = [
+NOTIFICATIONS_RESIDENT = [
     {"id": "nt-1", "title": "Ananya Iyer arrived at the gate", "time": "2 min ago", "unread": True, "type": "visitor"},
     {"id": "nt-2", "title": "Amazon delivery waiting at gate", "time": "12 min ago", "unread": True, "type": "delivery"},
     {"id": "nt-3", "title": "Maintenance bill due in 3 days", "time": "1 hr ago", "unread": True, "type": "billing"},
@@ -126,6 +174,65 @@ NOTIFICATIONS = [
 WEATHER = {"temp_c": 29, "condition": "Partly Cloudy", "icon": "cloud-sun", "city": "Bengaluru"}
 
 
+# ============== SECURITY MOCK DATA ==============
+
+SECURITY_STATS = [
+    {"id": "todays_entries", "label": "Today's Entries", "value": 312, "change": 12.5, "trend": "up", "tint": "blue", "icon": "log-in"},
+    {"id": "todays_exits", "label": "Today's Exits", "value": 298, "change": 9.8, "trend": "up", "tint": "green", "icon": "log-out"},
+    {"id": "visitors_today", "label": "Visitors Today", "value": 57, "change": 15.2, "trend": "up", "tint": "orange", "icon": "users"},
+    {"id": "vendors_today", "label": "Vendors Today", "value": 23, "change": -4.3, "trend": "down", "tint": "purple", "icon": "truck"},
+]
+
+SECURITY_RECENT_EVENTS = [
+    {"id": "ev-1", "plate": "KA05MH1203", "person": "Rahul Sharma (A-504)", "type": "Resident", "direction": "Entry", "time": "10:42 AM"},
+    {"id": "ev-2", "plate": "DL8CAY7186", "person": "Visitor: Amit Kumar", "type": "Visitor", "direction": "Entry", "time": "10:41 AM"},
+    {"id": "ev-3", "plate": "KA03AB4321", "person": "Amazon Delivery", "type": "Delivery", "direction": "Entry", "time": "10:39 AM"},
+    {"id": "ev-4", "plate": "MH12DE1432", "person": "Neha Verma (B-302)", "type": "Resident", "direction": "Exit", "time": "10:37 AM"},
+    {"id": "ev-5", "plate": "UP16GT7788", "person": "BLACKLISTED VEHICLE", "type": "Alert", "direction": "Attempted Entry", "time": "10:35 AM"},
+    {"id": "ev-6", "plate": "HR26BR9999", "person": "Visitor: Priya Singh", "type": "Visitor", "direction": "Entry", "time": "10:33 AM"},
+    {"id": "ev-7", "plate": "KA19MN4567", "person": "Vikram Malhotra (C-602)", "type": "Resident", "direction": "Entry", "time": "10:31 AM"},
+    {"id": "ev-8", "plate": "TN09PQ1234", "person": "Milk Supply", "type": "Vendor", "direction": "Entry", "time": "10:28 AM"},
+    {"id": "ev-9", "plate": "GJ05JK6789", "person": "Ramesh Patel (A-101)", "type": "Resident", "direction": "Exit", "time": "10:25 AM"},
+    {"id": "ev-10", "plate": "DL1ZAB1234", "person": "Visitor: Rohit Verma", "type": "Visitor", "direction": "Exit", "time": "10:23 AM"},
+]
+
+SECURITY_VEHICLE_DIST = {
+    "total": 312,
+    "categories": [
+        {"label": "Cars", "value": 224, "percent": 72, "color": "#3b82f6"},
+        {"label": "Two Wheelers", "value": 47, "percent": 15, "color": "#22c55e"},
+        {"label": "Vendors", "value": 25, "percent": 8, "color": "#f59e0b"},
+        {"label": "Visitors", "value": 16, "percent": 5, "color": "#8b5cf6"},
+    ],
+}
+
+SECURITY_QUICK_ACTIONS = [
+    {"id": "add_resident_vehicle", "title": "Add Resident Vehicle", "icon": "car", "tint": "blue"},
+    {"id": "pre_approve_visitor", "title": "Pre-Approve Visitor", "icon": "user-plus", "tint": "green"},
+    {"id": "add_vendor_access", "title": "Add Vendor Access", "icon": "truck", "tint": "purple"},
+    {"id": "add_to_blacklist", "title": "Add to Blacklist", "icon": "shield-alert", "tint": "red"},
+    {"id": "generate_report", "title": "Generate Report", "icon": "bar-chart-3", "tint": "blue"},
+]
+
+SECURITY_SYSTEM_STATUS = {
+    "overall": "All Systems Operational",
+    "items": [
+        {"label": "ANPR Camera (Entry)", "status": "Online"},
+        {"label": "ANPR Camera (Exit)", "status": "Online"},
+        {"label": "Server Connection", "status": "Online"},
+    ],
+    "blacklist_count": 3,
+}
+
+NOTIFICATIONS_SECURITY = [
+    {"id": "snt-1", "title": "Blacklisted vehicle UP16GT7788 attempted entry", "time": "Just now", "unread": True, "type": "alert"},
+    {"id": "snt-2", "title": "ANPR Camera (Entry) restarted successfully", "time": "30 min ago", "unread": True, "type": "system"},
+    {"id": "snt-3", "title": "New vendor 'Milk Supply' approved by admin", "time": "1 hr ago", "unread": True, "type": "approval"},
+    {"id": "snt-4", "title": "Daily report generated for 04 Jun", "time": "Yesterday", "unread": False, "type": "report"},
+    {"id": "snt-5", "title": "12 visitors checked-in via QR pass", "time": "Yesterday", "unread": False, "type": "info"},
+]
+
+
 # ============== MODELS ==============
 
 class LoginRequest(BaseModel):
@@ -133,41 +240,25 @@ class LoginRequest(BaseModel):
     password: str
 
 
-class LoginResponse(BaseModel):
-    token: str
-    user: dict
-
-
-# ============== AUTH ==============
-
-def require_auth(authorization: Optional[str] = Header(None)):
-    if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(status_code=401, detail="Missing or invalid token")
-    token = authorization.split(" ", 1)[1]
-    if token != MOCK_TOKEN:
-        raise HTTPException(status_code=401, detail="Invalid token")
-    return MOCK_USER
-
-
 # ============== ROUTES ==============
 
 @api_router.get("/")
 async def root():
-    return {"message": "SafeGate API is running", "version": "1.0.0"}
+    return {"message": "SafeGate API is running", "version": "2.0.0"}
 
 
-@api_router.post("/auth/login", response_model=LoginResponse)
+@api_router.post("/auth/login")
 async def login(payload: LoginRequest):
-    if payload.username.strip().lower() != MOCK_USER["username"] or payload.password != MOCK_USER["password"]:
+    uname = payload.username.strip().lower()
+    user = USERS_BY_USERNAME.get(uname)
+    if not user or payload.password != user["password"]:
         raise HTTPException(status_code=401, detail="Invalid username or password")
-    safe_user = {k: v for k, v in MOCK_USER.items() if k != "password"}
-    return {"token": MOCK_TOKEN, "user": safe_user}
+    return {"token": TOKEN_BY_USER[uname], "user": safe_user(user)}
 
 
 @api_router.get("/auth/me")
 async def me(authorization: Optional[str] = Header(None)):
-    user = require_auth(authorization)
-    return {k: v for k, v in user.items() if k != "password"}
+    return safe_user(require_auth(authorization))
 
 
 @api_router.post("/auth/logout")
@@ -175,15 +266,17 @@ async def logout():
     return {"ok": True}
 
 
+# ---- Resident routes ----
+
 @api_router.get("/dashboard/stats")
 async def dashboard_stats(authorization: Optional[str] = Header(None)):
-    require_auth(authorization)
+    require_role(authorization, "resident")
     return STATS
 
 
 @api_router.get("/dashboard/quick-actions")
 async def dashboard_quick_actions(authorization: Optional[str] = Header(None)):
-    require_auth(authorization)
+    require_role(authorization, "resident")
     return QUICK_ACTIONS
 
 
@@ -237,14 +330,45 @@ async def amenities(authorization: Optional[str] = Header(None)):
 
 @api_router.get("/notifications")
 async def notifications(authorization: Optional[str] = Header(None)):
-    require_auth(authorization)
-    return NOTIFICATIONS
+    u = require_auth(authorization)
+    return NOTIFICATIONS_SECURITY if u["role"] == "security" else NOTIFICATIONS_RESIDENT
 
 
 @api_router.get("/profile")
 async def profile(authorization: Optional[str] = Header(None)):
-    user = require_auth(authorization)
-    return {k: v for k, v in user.items() if k != "password"}
+    return safe_user(require_auth(authorization))
+
+
+# ---- Security routes ----
+
+@api_router.get("/security/stats")
+async def security_stats(authorization: Optional[str] = Header(None)):
+    require_role(authorization, "security")
+    return SECURITY_STATS
+
+
+@api_router.get("/security/recent-events")
+async def security_recent_events(authorization: Optional[str] = Header(None)):
+    require_role(authorization, "security")
+    return SECURITY_RECENT_EVENTS
+
+
+@api_router.get("/security/vehicle-distribution")
+async def security_vehicle_distribution(authorization: Optional[str] = Header(None)):
+    require_role(authorization, "security")
+    return SECURITY_VEHICLE_DIST
+
+
+@api_router.get("/security/quick-actions")
+async def security_quick_actions(authorization: Optional[str] = Header(None)):
+    require_role(authorization, "security")
+    return SECURITY_QUICK_ACTIONS
+
+
+@api_router.get("/security/system-status")
+async def security_system_status(authorization: Optional[str] = Header(None)):
+    require_role(authorization, "security")
+    return SECURITY_SYSTEM_STATUS
 
 
 app.include_router(api_router)

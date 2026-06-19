@@ -12,15 +12,15 @@ export default function Login() {
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
 
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to={user.role === "security" ? "/security" : "/"} replace />;
 
   const onSubmit = async (e) => {
     e.preventDefault();
     setError("");
     try {
-      await login(username, password);
-      toast.success("Welcome back to SafeGate!");
-      navigate("/");
+      const u = await login(username, password);
+      toast.success(`Welcome back to SafeGate, ${u.name}!`);
+      navigate(u.role === "security" ? "/security" : "/");
     } catch (err) {
       const msg = err?.response?.data?.detail || "Login failed. Try again.";
       setError(msg);
@@ -86,13 +86,30 @@ export default function Login() {
           <p className="text-slate-500 mt-2">Sign in to continue to your resident portal.</p>
 
           {/* Demo credentials hint */}
-          <div data-testid="demo-credentials" className="mt-6 p-3 rounded-xl border border-green-200 bg-green-50/60 text-sm">
+          <div data-testid="demo-credentials" className="mt-6 p-3 rounded-xl border border-green-200 bg-green-50/60 text-sm space-y-2">
             <div className="font-semibold text-green-900 text-xs uppercase tracking-wider">Demo credentials</div>
-            <div className="mt-1 text-slate-700">
-              <span className="font-mono text-[13px]">Username:</span> <span className="font-mono font-semibold">rahul</span>
-              <span className="mx-2 text-slate-300">•</span>
-              <span className="font-mono text-[13px]">Password:</span> <span className="font-mono font-semibold">safegate123</span>
-            </div>
+            <button
+              type="button"
+              onClick={() => { setUsername("rahul"); setPassword("safegate123"); }}
+              data-testid="demo-fill-resident"
+              className="w-full text-left rounded-lg bg-white/80 border border-green-200/70 px-3 py-2 hover:border-green-400 transition-colors"
+            >
+              <div className="text-[10px] font-bold uppercase tracking-wider text-green-700">Resident portal</div>
+              <div className="font-mono text-[12px] text-slate-700 mt-0.5">
+                rahul <span className="text-slate-300 mx-1">·</span> safegate123
+              </div>
+            </button>
+            <button
+              type="button"
+              onClick={() => { setUsername("root"); setPassword("secure123"); }}
+              data-testid="demo-fill-security"
+              className="w-full text-left rounded-lg bg-white/80 border border-blue-200/70 px-3 py-2 hover:border-blue-400 transition-colors"
+            >
+              <div className="text-[10px] font-bold uppercase tracking-wider text-blue-700">Security portal</div>
+              <div className="font-mono text-[12px] text-slate-700 mt-0.5">
+                root <span className="text-slate-300 mx-1">·</span> secure123
+              </div>
+            </button>
           </div>
 
           <form onSubmit={onSubmit} className="mt-6 space-y-4">
