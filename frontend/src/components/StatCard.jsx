@@ -40,22 +40,32 @@ export default function StatCard({ stat, index = 0 }) {
       style={{ animationDelay: `${index * 60}ms` }}
       className="lift fade-up bg-white rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden"
     >
-      {/* MOBILE layout: stacked, small icon top */}
-      <div className="lg:hidden p-4">
-        <div className={`w-10 h-10 rounded-xl ${tint} flex items-center justify-center mb-3`}>
-          <Icon className="w-5 h-5" />
+      {/* MOBILE layout: stacked, illustration in corner */}
+      <div className="lg:hidden p-4 relative overflow-hidden min-h-[140px]">
+        <div className={`w-9 h-9 rounded-xl ${tint} flex items-center justify-center mb-2 relative z-10`}>
+          <Icon className="w-4 h-4" />
         </div>
-        <div className="text-[12px] text-slate-500 font-medium leading-tight">
+        <div className="text-[12px] text-slate-500 font-medium leading-tight relative z-10">
           {SHORT_LABEL[stat.id] || stat.label}
         </div>
-        <div className="font-display font-bold text-2xl text-slate-900 mt-0.5">
+        <div className="font-display font-bold text-2xl text-slate-900 mt-0.5 relative z-10">
           {stat.value.toLocaleString()}
         </div>
-        <div className={`mt-1 inline-flex items-center gap-0.5 text-[11px] font-semibold ${up ? "text-green-700" : "text-red-600"}`}>
+        <div className={`mt-1 inline-flex items-center gap-0.5 text-[11px] font-semibold relative z-10 ${up ? "text-green-700" : "text-red-600"}`}>
           {up ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
           {Math.abs(stat.change)}%
         </div>
-        <div className="text-[10px] text-slate-400 mt-0.5">vs last month</div>
+        <div className="text-[10px] text-slate-400 mt-0.5 relative z-10">vs last month</div>
+
+        {/* Decorative illustration in bottom-right */}
+        {img && (
+          <img
+            src={img}
+            alt=""
+            draggable="false"
+            className="absolute -right-2 -bottom-2 h-[85px] w-auto object-contain opacity-90 pointer-events-none select-none"
+          />
+        )}
       </div>
 
       {/* DESKTOP layout: side-by-side with illustration */}
